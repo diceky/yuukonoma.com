@@ -41,6 +41,7 @@
     "slick-carousel": "^1.8.1"
   },
   "overrides": {
-    "graphql": "15.8.0"
+    "graphql": "15.8.0",
+    "sharp": "^0.32.6"
   }
 }

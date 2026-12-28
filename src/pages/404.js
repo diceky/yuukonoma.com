@@ -1,12 +1,17 @@
 import React from "react";
-import SEO from "../components/Seo";
+import { seoHead } from "../components/Seo";
 import Layout from "../components/Layout";
+
+export function Head() {
+  return seoHead({
+    title: "404: Not found",
+  });
+}
 
 // markup
 const NotFoundPage = () => {
   return (
     <Layout popIn>
-      <SEO title="404: Not found" />
       <div className="section-404">
         <h1 className="title-404">404</h1>
         <p className="subtitle-404">

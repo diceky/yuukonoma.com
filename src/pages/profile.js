@@ -1,9 +1,15 @@
 import React, { useState, useEffect } from "react";
 import Layout from "../components/Layout";
-import SEO from "../components/Seo";
+import { seoHead } from "../components/Seo";
 import Favourites from "../components/Favourites";
 import ProfileList from "../components/ProfileList";
 import { useStaticQuery, graphql } from "gatsby";
+
+export function Head() {
+  return seoHead({
+    title: "Profile",
+  });
+}
 
 const Profile = () => {
   const data = useStaticQuery(graphql`
@@ -71,7 +77,6 @@ const Profile = () => {
 
   return (
     <Layout popIn={popIn}>
-      <SEO title="Profile" />
       {data.allContentfulProfile.nodes[0].favourites.map(
         ({ title, explanation, buttonText, link, image }, index) => (
           <Favourites

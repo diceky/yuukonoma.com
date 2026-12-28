@@ -2,9 +2,15 @@ import React, { useState, useEffect } from "react";
 import Layout from "../components/Layout";
 import Schedule from "../components/Schedule";
 import Hero from "../components/Hero";
-import SEO from "../components/Seo";
+import { seoHead } from "../components/Seo";
 import { useStaticQuery, graphql } from "gatsby";
 import Archives from "../components/Archives";
+
+export function Head() {
+  return seoHead({
+    title: "Top",
+  });
+}
 
 const Index = () => {
   const [windowBottom, setWindowBottom] = useState(0);
@@ -36,7 +42,6 @@ const Index = () => {
 
   return (
     <Layout popIn={popIn}>
-      <SEO title="Top" />
       <Hero />
       <Schedule title={data.contentfulSchedule.title} />
       <Archives title={data.contentfulArchives.title} />

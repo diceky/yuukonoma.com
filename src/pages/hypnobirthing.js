@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Layout from "../components/Layout";
-import SEO from "../components/Seo";
+import { seoHead } from "../components/Seo";
 import { Row, Col } from "react-bootstrap";
 import { StaticImage } from "gatsby-plugin-image";
 import Bullet from "../components/Bullet";
@@ -9,6 +9,12 @@ import { useStaticQuery, graphql } from "gatsby";
 import { renderRichText } from "gatsby-source-contentful/rich-text";
 import { BLOCKS, INLINES } from "@contentful/rich-text-types";
 import Fade from 'react-reveal/Fade';
+
+export function Head() {
+  return seoHead({
+    title: "Hypnobirthing",
+  });
+}
 
 const Hypnobirthing = () => {
     const data = useStaticQuery(graphql`
@@ -172,7 +178,6 @@ const Hypnobirthing = () => {
 
     return (
         <Layout popIn={popIn}>
-            <SEO title="Hypnobirthing" />
             <Row className="section-hypnobirthHero">
                 <Col
                     xs={12}

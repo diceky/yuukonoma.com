@@ -20,7 +20,7 @@ export function seoHead({ title, description = "", image }) {
   const siteUrl = siteMetadata.siteUrl;
   const defaultImage = `${siteUrl}${ogp_image}`;
   const fullTitle = title
-    ? `${title} | ${siteMetadata.title}`
+    ? `${title} - ${siteMetadata.title}`
     : siteMetadata.title;
 
   return (

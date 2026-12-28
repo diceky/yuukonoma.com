@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import Layout from "../components/Layout";
-import SEO from "../components/Seo";
+import { seoHead } from "../components/Seo";
 import { Row, Col } from "react-bootstrap";
 import { StaticImage } from "gatsby-plugin-image";
 import Bullet from "../components/Bullet";
@@ -10,6 +10,13 @@ import { renderRichText } from "gatsby-source-contentful/rich-text";
 import { BLOCKS, INLINES } from "@contentful/rich-text-types";
 import Fade from 'react-reveal/Fade';
 import { GatsbyImage } from "gatsby-plugin-image";
+
+export function Head() {
+  return seoHead({
+    title: "動画教材",
+    description: "のべ1000名以上に指導してきた講座やレッスンを、いつでも学びたいときに学べる動画教材としてご用意しております。",
+  });
+}
 
 const Video = () => {
 
@@ -92,10 +99,6 @@ const Video = () => {
 
     return (
         <Layout popIn={popIn} hoverColor="orange">
-            <SEO
-                title="動画教材"
-                description="のべ1000名以上に指導してきた講座やレッスンを、いつでも学びたいときに学べる動画教材としてご用意しております。"
-            />
 
             <Row className="section-videoHero">
                 <Col

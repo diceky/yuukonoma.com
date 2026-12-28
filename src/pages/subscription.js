@@ -1,11 +1,17 @@
 import React, { useState, useEffect } from "react";
 import Layout from "../components/Layout";
-import SEO from "../components/Seo";
+import { seoHead } from "../components/Seo";
 import { Row, Col } from "react-bootstrap";
 import SubscriptionContent from "../components/SubscriptionContent";
 import { useStaticQuery, graphql } from "gatsby";
 import { renderRichText } from "gatsby-source-contentful/rich-text";
 import { BLOCKS, INLINES } from "@contentful/rich-text-types";
+
+export function Head() {
+  return seoHead({
+    title: "Subscription",
+  });
+}
 
 const Subscription = () => {
   const data = useStaticQuery(graphql`
@@ -72,7 +78,6 @@ const Subscription = () => {
 
   return (
     <Layout popIn={popIn}>
-      <SEO title="Subscription" />
       <Row className="section-subscriptionAbout">
         <Col
           xs={12}

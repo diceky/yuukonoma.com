@@ -1,99 +1,44 @@
 /**
- * SEO component that queries for data with
- *  Gatsby's useStaticQuery React hook
+ * SEO head builder for Gatsby's built-in Head API.
  *
- * See: https://www.gatsbyjs.com/docs/use-static-query/
+ * Each page exports a Head function that delegates to seoHead():
+ *
+ *   import { seoHead } from "../components/Seo";
+ *
+ *   export function Head() {
+ *     return seoHead({ title: "Top" });
+ *   }
+ *
+ * See https://www.gatsbyjs.com/docs/reference/built-in-components/gatsby-head/
  */
-
-import * as React from "react";
-import PropTypes from "prop-types";
-import { Helmet } from "react-helmet";
-import { useStaticQuery, graphql } from "gatsby";
+import React from "react";
+import siteMetadata from "../site-metadata";
 import ogp_image from "../images/ogp.png";
 
-const SEO = ({ description, lang, meta, title, image }) => {
-  const { site } = useStaticQuery(
-    graphql`
-      query {
-        site {
-          siteMetadata {
-            title
-            description
-            author
-            siteUrl
-          }
-        }
-      }
-    `
-  );
-
-  const metaDescription = description || site.siteMetadata.description;
-  const defaultTitle = site.siteMetadata?.title;
-
-  const siteUrl = site.siteMetadata.siteUrl;
+export function seoHead({ title, description = "", image }) {
+  const metaDescription = description || siteMetadata.description;
+  const siteUrl = siteMetadata.siteUrl;
   const defaultImage = `${siteUrl}${ogp_image}`;
+  const fullTitle = title
+    ? `${title} | ${siteMetadata.title}`
+    : siteMetadata.title;
 
   return (
-    <Helmet
-      htmlAttributes={{
-        lang,
-      }}
-      title={title}
-      titleTemplate={defaultTitle ? `%s | ${defaultTitle}` : null}
-      meta={[
-        {
-          name: `description`,
-          content: metaDescription,
-        },
-        {
-          property: `og:title`,
-          content: title,
-        },
-        {
-          property: `og:description`,
-          content: metaDescription,
-        },
-        {
-          property: `og:type`,
-          content: `website`,
-        },
-        {
-          property: `og:image`,
-          content: image ? `${siteUrl}${image}` : defaultImage,
-        },
-        {
-          name: `twitter:card`,
-          content: `summary_large_image`,
-        },
-        {
-          name: `twitter:creator`,
-          content: site.siteMetadata?.author || ``,
-        },
-        {
-          name: `twitter:title`,
-          content: title,
-        },
-        {
-          name: `twitter:description`,
-          content: metaDescription,
-        },
-      ].concat(meta)}
-    />
+    <>
+      <html lang="en" />
+      <title>{fullTitle}</title>
+      <meta name="description" content={metaDescription} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={metaDescription} />
+      <meta property="og:type" content="website" />
+      <meta
+        property="og:image"
+        content={image ? `${siteUrl}${image}` : defaultImage}
+      />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:creator" content={siteMetadata.author || ""} />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={metaDescription} />
+    </>
   );
-};
-
-SEO.defaultProps = {
-  lang: `en`,
-  meta: [],
-  description: ``,
-};
-
-SEO.propTypes = {
-  description: PropTypes.string,
-  lang: PropTypes.string,
-  meta: PropTypes.arrayOf(PropTypes.object),
-  title: PropTypes.string.isRequired,
-  image: PropTypes.string,
-};
-
-export default SEO;
+}

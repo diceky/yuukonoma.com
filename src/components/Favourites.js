@@ -73,7 +73,7 @@ const Favourites = (props) => {
               className="btn-favourite"
             />
           ) : (
-            <a href={props.link} className="btn-favourite">
+            <a href={props.link} className="btn-favourite" target="_blank" rel="noreferrer">
               {props.buttonText}
             </a>
           )}

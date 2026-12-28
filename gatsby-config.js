@@ -3,16 +3,8 @@ require("dotenv").config({
 })
 
 module.exports = {
-  siteMetadata: {
-    title: "乃万 由芙子 | Yuko Noma",
-    description:
-      "ヨガ講師・瞑想家　乃万由芙子（Yuko Noma) のウェブサイト。自分の身体や心を正しく活かすことでより生き易く、より人と穏やかに繋がる為のヨーガや日常を伝えている。",
-    author: `Daisuke Yukita`,
-    image: `/images/ogp.png`,
-    siteUrl: `https://yuukonoma.com`,
-  },
+  siteMetadata: require("./src/site-metadata"),
   plugins: [
-    "gatsby-plugin-react-helmet",
     "gatsby-plugin-image",
     "gatsby-plugin-sharp",
     "gatsby-transformer-sharp",
@@ -20,7 +12,6 @@ module.exports = {
     "react",
     "react-bootstrap",
     "react-dom",
-    "react-helmet",
     "gatsby-plugin-transition-link",
     {
       resolve: "gatsby-source-contentful",
